@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI Kit → Claude Roadmap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --border: #1e1e2e;
+    --accent-blue: #4f8ef7;
+    --accent-violet: #9b6dff;
+    --accent-amber: #f5a623;
+    --accent-teal: #2dd4bf;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --phase-1: #4f8ef7;
+    --phase-2: #9b6dff;
+    --phase-3: #f5a623;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid bg */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(79,142,247,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,142,247,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    margin-bottom: 64px;
+  }
+  .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent-blue);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #e8e8f0 0%, #9b6dff 60%, #4f8ef7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 400;
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  /* Stakeholder pills */
+  .stakeholders {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 40px 0 64px;
+  }
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .pill.exec { color: var(--accent-amber); border-color: rgba(245,166,35,0.3); background: rgba(245,166,35,0.06); }
+  .pill.dev  { color: var(--accent-teal);  border-color: rgba(45,212,191,0.3); background: rgba(45,212,191,0.06); }
+  .pill.des  { color: var(--accent-violet);border-color: rgba(155,109,255,0.3); background: rgba(155,109,255,0.06); }
+  .pill:hover { transform: translateY(-1px); filter: brightness(1.2); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .exec .dot { background: var(--accent-amber); }
+  .dev .dot  { background: var(--accent-teal); }
+  .des .dot  { background: var(--accent-violet); }
+
+  /* Phase layout */
+  .phases {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+  .phases::before {
+    content: '';
+    position: absolute;
+    left: 23px;
+    top: 48px;
+    bottom: 48px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--phase-1), var(--phase-2), var(--phase-3));
+    opacity: 0.3;
+  }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 24px;
+    padding: 32px 0;
+    position: relative;
+  }
+
+  .phase-dot {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    border: 1px solid;
+    margin-top: 4px;
+  }
+  .phase-1 .phase-dot { background: rgba(79,142,247,0.12); border-color: rgba(79,142,247,0.4); color: var(--phase-1); }
+  .phase-2 .phase-dot { background: rgba(155,109,255,0.12); border-color: rgba(155,109,255,0.4); color: var(--phase-2); }
+  .phase-3 .phase-dot { background: rgba(245,166,35,0.12); border-color: rgba(245,166,35,0.4); color: var(--phase-3); }
+
+  .phase-content { flex: 1; }
+
+  .phase-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .phase-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .phase-duration {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 400;
+    flex-shrink: 0;
+  }
+  .phase-1 .phase-duration { background: rgba(79,142,247,0.1); color: var(--phase-1); }
+  .phase-2 .phase-duration { background: rgba(155,109,255,0.1); color: var(--phase-2); }
+  .phase-3 .phase-duration { background: rgba(245,166,35,0.1); color: var(--phase-3); }
+
+  .tasks {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .task {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .task:hover { transform: translateX(4px); }
+  .phase-1 .task:hover { border-color: rgba(79,142,247,0.3); }
+  .phase-2 .task:hover { border-color: rgba(155,109,255,0.3); }
+  .phase-3 .task:hover { border-color: rgba(245,166,35,0.3); }
+
+  .task-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .task-title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .task-tags {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .tag.exec { background: rgba(245,166,35,0.1); color: var(--accent-amber); }
+  .tag.dev  { background: rgba(45,212,191,0.1); color: var(--accent-teal); }
+  .tag.des  { background: rgba(155,109,255,0.1); color: var(--accent-violet); }
+
+  .task-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  /* Divider */
+  .phase-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 0 0 72px;
+  }
+
+  /* Output section */
+  .outputs {
+    margin-top: 64px;
+  }
+  .outputs-title {
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .output-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .output-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .output-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    border-radius: 14px 14px 0 0;
+  }
+  .output-card.exec::after { background: var(--accent-amber); }
+  .output-card.dev::after  { background: var(--accent-teal); }
+  .output-card.des::after  { background: var(--accent-violet); }
+
+  .output-icon { font-size: 22px; margin-bottom: 10px; }
+  .output-role { font-size: 11px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.1em; margin-bottom: 8px; }
+  .output-card.exec .output-role { color: var(--accent-amber); }
+  .output-card.dev  .output-role { color: var(--accent-teal); }
+  .output-card.des  .output-role { color: var(--accent-violet); }
+  .output-card-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .output-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .output-list li {
+    font-size: 12px;
+    color: var(--muted);
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.4;
+  }
+  .output-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    font-size: 10px;
+    color: var(--border);
+  }
+
+  /* Tools badge strip */
+  .tools-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .tool-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: var(--surface);
+  }
+  .tools-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    align-self: center;
+    margin-right: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="label">// workflow roadmap</div>
+    <h1>Figma UI Kit<br>→ Claude-Ready System</h1>
+    <p class="subtitle">From a raw Figma file to a living design system — with tailored outputs for leadership, Android TV developers, and design collaborators.</p>
+  </div>
+
+  <div class="stakeholders">
+    <div class="pill exec"><span class="dot"></span> Design Head & Leadership</div>
+    <div class="pill dev"><span class="dot"></span> Android TV Developers</div>
+    <div class="pill des"><span class="dot"></span> Design Team Collaborators</div>
+  </div>
+
+  <div class="phases">
+
+    <!-- PHASE 1 -->
+    <div class="phase phase-1">
+      <div class="phase-dot">P1</div>
+      <div class="phase-content">
+        <div class="phase-header">
+          <div class="phase-title">Ingest & Structure the Figma UI Kit</div>
+          <div class="phase-duration">Week 1</div>
+        </div>
+        <div class="tasks">
+          <div class="task">
+            <div class="task-top">
+              <div class="task-title">Export Figma file as structured JSON / tokens</div>
+              <div class="task-tags"><span class="tag des">Design</span></div>
+            </div>
+            <div class="task-desc">Use Figma's REST API or Tokens Studio plugin to export design tokens (color, typography, spacing, radius, elevation) into a structured JSON. This becomes the source of truth.</div>
+          </div>
+          <div class="task">
+            <div class="task-top">
+              <div class="task-title">Inventory & categorise all components</div>
+              <div class="task-tags"><span class="tag des">Design</span><span class="tag dev">Dev</span></div>
+            </div>
+            <div class="task-desc">List every component: atoms (buttons, inputs, chips), molecules (cards, nav items), organisms (headers, carousels). Tag each with TV-specific context — focus states, D-pad navigation, 10ft viewing rules.</div>
+          </div>
+          <div class="task">
+            <div class="task-top">
+              <div class="task-title">Create the Claude Project with a system prompt</div>
+              <div class="task-tags"><span class="tag des">Design</span><span class="tag dev">Dev</span></div>
+            </div>
+            <div class="task-desc">Set up a Claude Project. The system prompt embeds the full token set, component inventory, TV platform constraints, and usage rules. This is the "brain" that powers all future interactions.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-divider"></div>
+
+    <!-- PHASE 2 -->
+    <div class="phase phase-2">
+      <div class="phase-dot">P2</div>
+      <div class="phase-content">
+        <div class="phase-header">
+          <div class="phase-title">Build Stakeholder-Specific Outputs</div>
+          <div class="phase-duration">Week 2–3</div>
+        </div>
+        <div class="tasks">
+          <div class="task">
+            <div class="task-top">
+              <div class="task-title">Executive overview artifact — visual UI showcase</div>
+              <div class="task-tags"><span class="tag exec">Exec</span></div>
+            </div>
+            <div class="task-desc">Prompt Claude to generate a polished HTML/React presentation artifact: brand color palette, component gallery, and live-rendered screen mockups (Home, Detail, Search, Settings for TV). One-click shareable link for leadership review.</div>
+          </div>
+          <div class="task">
+            <div class="task-top">
+              <div class="task-title">Jetpack Compose code generator for each component</div>
+              <div class="task-tags"><span class="tag dev">Dev</span></div>
+            </div>
+            <div class="task-desc">For each component in the inventory, instruct Claude to output idiomatic Android Compose code — using your token values (MaterialTheme extensions), focus-aware modifiers for D-pad navigation, and TV-specific composables from the Androidx TV library.</div>
+          </div>
+          <div class="task">
+            <div class="task-top">
+              <div class="task-title">Component usage guide for design collaborators</div>
+              <div class="task-tags"><span class="tag des">Design</span></div>
+            </div>
+            <div class="task-desc">Generate a living Markdown / Notion-style doc per component: when to use it, variants available, do/don't examples, and how to request variants via Claude. Designers use this as their conversation starter prompt template.</div>
+          </div>
+          <div class="task">
+            <div class="task-top">
+              <div class="task-title">TV screen templates — 10 core layouts</div>
+              <div class="task-tags"><span class="tag exec">Exec</span><span class="tag dev">Dev</span><span class="tag des">Design</span></div>
+            </div>
+            <div class="task-desc">Build 10 canonical TV screen layouts (Home, Content Rail, Full-screen Player, Search, Profile, Onboarding, Error, Settings, EPG Grid, Modal). These serve as presentation slides for leadership AND code templates for devs.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-divider"></div>
+
+    <!-- PHASE 3 -->
+    <div class="phase phase-3">
+      <div class="phase-dot">P3</div>
+      <div class="phase-content">
+        <div class="phase-header">
+          <div class="phase-title">Make it Self-Sustaining & Collaborative</div>
+          <div class="phase-duration">Week 4+</div>
+        </div>
+        <div class="tasks">
+          <div class="task">
+            <div class="task-top">
+              <div class="task-title">Design contribution workflow via Claude</div>
+              <div class="task-tags"><span class="tag des">Design</span></div>
+            </div>
+            <div class="task-desc">Establish a process: designers propose new components or variants in the Claude Project chat → Claude outputs a structured spec + Figma-ready token values → design lead reviews → tokens are merged back. Claude as the "design PR reviewer."</div>
+          </div>
+          <div class="task">
+            <div class="task-top">
+              <div class="task-title">Compose snippet library in GitHub / Notion</div>
+              <div class="task-tags"><span class="tag dev">Dev</span></div>
+            </div>
+            <div class="task-desc">Claude generates a versioned snippet library. Developers query Claude directly: "give me the FocusableCard composable with the dark overlay variant" → ready-to-paste Compose code. Can be wired to a Slack bot or VS Code extension.</div>
+          </div>
+          <div class="task">
+            <div class="task-top">
+              <div class="task-title">Quarterly exec presentation generator</div>
+              <div class="task-tags"><span class="tag exec">Exec</span></div>
+            </div>
+            <div class="task-desc">A repeatable Claude prompt that takes a changelog of new components + updated screens and generates a visual "design system update" deck — brand-consistent, with before/after comparisons — for leadership reviews.</div>
+          </div>
+          <div class="task">
+            <div class="task-top">
+              <div class="task-title">Token drift detection & consistency checks</div>
+              <div class="task-tags"><span class="tag des">Design</span><span class="tag dev">Dev</span></div>
+            </div>
+            <div class="task-desc">Periodically feed updated Figma exports back to Claude. It diffs against the baseline, flags new hardcoded values, and surfaces inconsistencies — keeping design and code in sync without a manual audit.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Outputs -->
+  <div class="outputs">
+    <div class="outputs-title">// deliverables per stakeholder</div>
+    <div class="output-grid">
+      <div class="output-card exec">
+        <div class="output-icon">🎯</div>
+        <div class="output-role">EXEC / LEADERSHIP</div>
+        <div class="output-card-title">What they get</div>
+        <ul class="output-list">
+          <li>Live interactive screen gallery (HTML artifact)</li>
+          <li>10 TV screen layout mockups</li>
+          <li>Brand token overview visual</li>
+          <li>Quarterly update slide deck</li>
+          <li>One-click shareable Claude artifact links</li>
+        </ul>
+      </div>
+      <div class="output-card dev">
+        <div class="output-icon">⚙️</div>
+        <div class="output-role">ANDROID TV DEVELOPERS</div>
+        <div class="output-card-title">What they get</div>
+        <ul class="output-list">
+          <li>Jetpack Compose snippets per component</li>
+          <li>MaterialTheme token extensions (.kt)</li>
+          <li>Focus / D-pad navigation modifiers</li>
+          <li>Androidx TV library integrations</li>
+          <li>Queryable Claude for code on demand</li>
+        </ul>
+      </div>
+      <div class="output-card des">
+        <div class="output-icon">✦</div>
+        <div class="output-role">DESIGN COLLABORATORS</div>
+        <div class="output-card-title">What they get</div>
+        <ul class="output-list">
+          <li>Component usage docs with do/don't</li>
+          <li>Prompt templates for new variants</li>
+          <li>Claude as design spec reviewer</li>
+          <li>Token diff checks on Figma updates</li>
+          <li>Structured contribution workflow</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tools -->
+  <div class="tools-strip">
+    <span class="tools-label">stack:</span>
+    <span class="tool-badge">Figma REST API</span>
+    <span class="tool-badge">Tokens Studio</span>
+    <span class="tool-badge">Claude Projects</span>
+    <span class="tool-badge">Jetpack Compose</span>
+    <span class="tool-badge">Androidx TV</span>
+    <span class="tool-badge">MaterialTheme</span>
+    <span class="tool-badge">GitHub Snippets</span>
+    <span class="tool-badge">Notion / Markdown</span>
+  </div>
+
+</div>
+</body>
+</html>
